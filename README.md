@@ -12,5 +12,5 @@ Clustering Antarctic Penguin Species. The species label is never used as an inpu
 - Gaussian Mixture
 
 ## Structure
-- Data/ raw and processed data
-- Notebooks/ one notebook per task
+- Notebooks live at the repository root, one .ipynb per member task
+- kmeans_hierarchical.ipynb: member 4, K-Means and Agglomerative clustering
