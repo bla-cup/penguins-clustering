@@ -49,9 +49,9 @@ flipper length and body mass, and a negative association between bill
 depth and flipper length. Exact correlation coefficients are in the
 notebook output.
 
-The 2 rows with all four measurements missing will be removed in the
-cleaning step; `sex` missing will be encoded as an extra category
-rather than imputed.
+The 2 rows with all four measurements missing are removed in the
+cleaning step; `sex` missing is encoded as an extra category rather
+than imputed.
 
 ## 2. Cleaning
 
@@ -85,13 +85,19 @@ keeps 88.2% of the variance and is used for plots.
 
 - **K-Means:** k from 2 to 10. Silhouette is highest at k=2 (0.532),
   then k=3 (0.447).
-- **Agglomerative:** ward, complete and average linkage at k=3.
+- **K-Means tuning:** hyperparameters were tuned with `GridSearchCV`
+  over `n_clusters` and `init` (`n_init=10`); the best configuration was
+  `k=2` with `init='k-means++'`.
+- **Agglomerative:** ward, complete and average linkage at k=3, and
+  ward at k=2.
 - **DBSCAN:** k-distance plot, then a search over `eps` and `min_samples`,
   rejecting settings with more than 10% noise. Best: eps=0.65, min_samples=8.
 - **Gaussian Mixture:** Silhouette picks 2 components; BIC picks 4
   (tied covariance).
 - **Bonus:** HDBSCAN (min_cluster_size=5, min_samples=5) and Spectral
   (2 clusters).
+- **Class balancing:** not applied, because this is unsupervised
+  clustering and the true species labels are never used as input.
 
 ## 5. Evaluation
 
@@ -105,6 +111,7 @@ only for ARI.
 | K-Means k=2 | 2 | 0% | 0.532 | 0.714 | 482.2 | 0.655 |
 | GMM n=2 | 2 | 0% | 0.532 | 0.714 | 482.2 | 0.655 |
 | Spectral k=2 | 2 | 0% | 0.532 | 0.714 | 482.2 | 0.655 |
+| Agglomerative ward k=2 | 2 | 0% | 0.532 | 0.714 | 482.2 | 0.655 |
 | Agglomerative ward k=3 | 3 | 0% | 0.454 | 0.846 | 420.7 | 0.916 |
 | Agglomerative complete k=3 | 3 | 0% | 0.452 | 0.866 | 411.7 | 0.895 |
 | K-Means k=3 | 3 | 0% | 0.447 | 0.944 | 441.7 | 0.793 |
@@ -113,8 +120,10 @@ only for ARI.
 
 ## 6. Best Model
 
-**Chosen: K-Means with k = 2.**
+**Unsupervised choice: K-Means with k = 2.**
 
+- Internal validation metrics favour a two-cluster solution
+  (Silhouette 0.532, Davies–Bouldin 0.714).
 - DBSCAN has the best internal scores, but they are computed without its
   8.2% noise points. When each noise point is given the cluster of its
   nearest clustered neighbour, the result is the same as K-Means k=2
