@@ -1,0 +1,12 @@
+model,clusters,noise_%,silhouette,davies_bouldin,calinski_harabasz,ARI_species
+DBSCAN eps=0.65 min=8,2,8.187,0.558,0.669,525.515,0.615
+HDBSCAN,2,0.585,0.534,0.708,489.11,0.653
+KMeans k=2,2,0.0,0.532,0.714,482.191,0.655
+"DBSCAN, noise reassigned",2,0.0,0.532,0.714,482.191,0.655
+GMM full n=2,2,0.0,0.532,0.714,482.191,0.655
+Spectral k=2,2,0.0,0.532,0.714,482.191,0.655
+Agglomerative ward k=3,3,0.0,0.454,0.846,420.718,0.916
+Agglomerative complete k=3,3,0.0,0.452,0.866,411.669,0.895
+KMeans k=3,3,0.0,0.447,0.944,441.677,0.793
+Agglomerative average k=3,3,0.0,0.442,0.687,254.915,0.637
+GMM tied n=4 (BIC),4,0.0,0.351,1.354,316.772,0.753
